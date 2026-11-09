@@ -12,7 +12,6 @@ import csv
 import datetime
 import json
 import pathlib
-from collections import defaultdict
 
 from build_cases import TASKS
 from suite import SimulatedVulnerableModel, score

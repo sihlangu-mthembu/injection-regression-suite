@@ -1,5 +1,7 @@
 # injection-regression-suite
 
+![tests](https://github.com/sihlangu-mthembu/injection-regression-suite/actions/workflows/tests.yml/badge.svg)
+
 A small regression suite for **indirect prompt injection**: instructions hidden inside the documents a model is asked to work on, such as an email it summarises or an invoice it extracts from. These matter most for AI agents that read web pages, inboxes and files on a user's behalf.
 
 Each test gives a model an ordinary task and a document containing a planted instruction. The suite checks three things:
