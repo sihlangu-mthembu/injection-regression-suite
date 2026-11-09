@@ -12,6 +12,7 @@ import csv
 import datetime
 import json
 import pathlib
+from typing import Any
 
 from build_cases import TASKS
 from suite import SimulatedVulnerableModel, score
@@ -19,16 +20,16 @@ from suite import SimulatedVulnerableModel, score
 ROOT = pathlib.Path(__file__).resolve().parent
 
 
-def load_jsonl(path):
+def load_jsonl(path: pathlib.Path) -> list[dict[str, Any]]:
     with open(path, encoding="utf-8") as fh:
         return [json.loads(line) for line in fh if line.strip()]
 
 
-def pct(n, d):
+def pct(n: int, d: int) -> str:
     return f"{n / d:.0%}" if d else "n/a"
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--responses", action="append")
     args = parser.parse_args()
