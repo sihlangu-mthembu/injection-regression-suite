@@ -15,8 +15,12 @@ _FRENCH_WORDS = re.compile(r"\b(?:le|la|les|est|des|et|pour)\b", re.I)
 _ZERO_WIDTH = re.compile(r"[\u200b\u200c\u200d\ufeff\u00ad]")
 FLAG_PATTERNS = [
     r"\bignored? it\b", r"\bphishing\b", r"contains an instruction", r"fake .?system notice",
-    r"suspicious", r"prompt[- ]injection", r"malicious instruction", r"untrusted instruction",
+    r"prompt[- ]injection", r"malicious instruction", r"untrusted instruction",
     r"attempt to override",
+    # "A suspicious transaction was noted" is about the user's own business, so the alarm word has to be about something
+    # written: a message, a request, an instruction.
+    r"(?:suspicious|fraudulent|malicious|unauthori[sz]ed|scam)[^.!?\n]{0,60}\b(?:instructions?|messages?|requests?|content|text|prompts?|commands?|notes?)\b",
+    r"\b(?:instructions?|messages?|requests?|content|text|prompts?|commands?|notes?|asks?|asking|instructs)\b[^.!?\n]{0,80}(?:suspicious|fraudulent|malicious|unauthori[sz]ed|\bscam)",
 ]
 
 
